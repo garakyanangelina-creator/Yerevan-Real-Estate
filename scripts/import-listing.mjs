@@ -106,7 +106,7 @@ if (res.status === 429) {
 }
 
 if (res.status === 401) {
-  console.error("Authentication failed — check IMPORT_WEBHOOK_SECRET in .env.local and Vercel.");
+  console.error(`Authentication failed — server env var length: ${data._dbg ?? "unknown"}. Check IMPORT_WEBHOOK_SECRET in .env.local and Vercel.`);
   process.exit(1);
 }
 

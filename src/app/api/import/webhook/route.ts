@@ -143,7 +143,8 @@ async function uploadToSupabase(
 export async function POST(request: Request) {
   // Auth
   if (!checkAuth(request)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const _dbg = process.env.IMPORT_WEBHOOK_SECRET?.length ?? -1;
+    return NextResponse.json({ error: "Unauthorized", _dbg }, { status: 401 });
   }
 
   // Rate limiting
